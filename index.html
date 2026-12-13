@@ -1,223 +1,328 @@
-<!DOCTYPE html>
-<html lang="en">
 
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MINI GENERATEUR DE PASSWORD</title>
-    <style>
-        * {
-            padding: 0;
-            margin: 0;
-        }
-        body{background-color: #111;}
-        #generator {
-            background-color: #eee;
-            width: max-content;
-            margin: 100px auto 0;
-            padding: 25px 50px 50px;
-            height: max-content;
-        }
 
-        #answer {
-            background-color: #aaa;
-            font-size: 17px;
-            font-family: monospace;
-            padding: 20px 10px;
-            width: 400px;
-            word-wrap: break-word;
-            margin-bottom: 40px;
-        }
+    <meta name="description" content="Générez des mots de passe robustes et des phrases secrètes personnalisées, directement dans votre navigateur.">
+    <meta name="theme-color" content="#101114">
 
-        button#send {
-            font-family: monospace;
-            padding: 10px;
-            border: none;
-            background-color: #bbb;
-            border-radius: 20px;
-            margin: auto;
-            display: block;
-            cursor: pointer;
-            position: absolute;
-            left: 20%;
-            bottom: -20%;
-            display: block !important;
-            transition: background .55s ease;
+    <title>KeyForge — Générateur de mots de passe</title>
 
-            &:hover {
-                background-color: #ddd;
-            }
-        }
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
 
-        #contain {
-            display: flex;
-            position: relative;
-        }
-
-        #option>form>span {
-            background-color: rgb(0, 0, 0, 0.5);
-            width: 120px;
-            padding: 10px 0 10px 20px;
-            height: max-content;
-            display: block;
-            position: absolute;
-            top: 30px;
-            right: -15%;
-            display: none;
-        }
-
-
-        #option>svg {
-            translate: 5px 7px;
-            animation: rotate 5s ease infinite;
-            cursor: pointer;
-        }
-
-        @keyframes rotate {
-            from {
-                transform: rotateZ(0deg);
-            }
-
-            to {
-                transform: rotateZ(360deg);
-            }
-        }
-
-        .display {
-            display: block !important;
-        }
-
-        #clipboard{
-            background-color: orange;
-            border: none;
-            font-size: 18px;
-            font-family: 'Courier New', Courier, monospace;
-            height: max-content;
-            padding: 5px;
-            position: absolute;
-            left: 0;
-            bottom: -10px;
-            cursor: pointer;
-        }
-    </style>
+    <script src="data/wordlist.js" defer></script>
+    <script src="js/generator.js" defer></script>
+    <script src="js/passphrase.js" defer></script>
+    <script src="js/password-strength.js" defer></script>
+    <script src="js/clipboard.js" defer></script>
+    <script src="js/history.js" defer></script>
+    <script src="js/settings.js" defer></script>
+    <script src="js/main.js" defer></script>
 </head>
 
 <body>
-    <div id="generator">
-        <div id="contain">
-            <p id="answer"></p>
-            
-            <div id="option">
-                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000">
-                    <path
-                        d="m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm70-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-140Z" />
-                </svg>
+    <div class="app-shell">
 
-                <form method="get">
-                    <span>
-                        <p>
-                            <input type="number" name="longueur" id="longueur" value="20" min="4" max="30">
-                            <label for="longueur">longueur</label>
-                        </p>
+        <header class="topbar">
+            <a href="#" class="brand" aria-label="KeyForge, accueil">
+                <span class="brand-icon">K</span>
+                <span>keyforge</span>
+            </a>
 
-                        <p>
-                            <select name="lettre" id="lettre">
-                                <option value="yes">O</option>
-                                <option value="no">N</option>
-                            </select>
-                            <label for="lettre">Lettres</label>
-                        </p>
+            <div class="topbar-actions">
+                <span class="privacy-indicator">
+                    <span class="status-dot"></span>
+                    Génération locale
+                </span>
 
-                        <p>
-                            <select name="symbole" id="symbole">
-                                <option value="yes">O</option>
-                                <option value="no">N</option>
-                            </select>
-                            <label for="symbole">symboles</label>
-                        </p>
-
-                        <p>
-
-                            <select name="chiffre" id="chiffre">
-                                <option value="yes">O</option>
-                                <option value="no">N</option>
-                            </select>
-                            <label for="chiffre">chiffres</label>
-                        </p>
-                    </span>
-                    <button id="send" type="submit">Générer un nouveau mot de passe</button>
-                </form>
+                <button
+                    class="icon-button"
+                    id="theme-toggle"
+                    type="button"
+                    aria-label="Changer de thème"
+                    title="Changer de thème"
+                >
+                    <span aria-hidden="true">◐</span>
+                </button>
             </div>
-            <button id="clipboard" onclick="navigator.clipboard.writeText(answer.innerText)">Copier</button>
-        </div>
+        </header>
+
+        <main class="main-content">
+
+            <section class="hero">
+                <span class="eyebrow">SÉCURITÉ SIMPLIFIÉE</span>
+
+                <h1>Des mots de passe<br>
+                    <span>plus forts.</span>
+                </h1>
+
+                <p>
+                    Créez des mots de passe robustes et des phrases secrètes
+                    adaptées à vos besoins.
+                </p>
+            </section>
+
+            <section class="generator-card" aria-labelledby="generator-title">
+
+                <div class="card-heading">
+                    <div>
+                        <span class="section-label">GÉNÉRATEUR</span>
+                        <h2 id="generator-title">Votre mot de passe</h2>
+                    </div>
+
+                    <button
+                        class="icon-button"
+                        id="settings-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="settings-panel"
+                        aria-label="Afficher les paramètres"
+                    >
+                        <span aria-hidden="true">⚙</span>
+                    </button>
+                </div>
+
+                <div class="mode-switch" role="group" aria-label="Type de génération">
+                    <button class="mode-button active" type="button" data-mode="password">
+                        Mot de passe
+                    </button>
+                    <button class="mode-button" type="button" data-mode="passphrase">
+                        Phrase secrète
+                    </button>
+                </div>
+
+                <div class="result-container">
+                    <div class="result-box">
+                        <output
+                            id="password-output"
+                            class="password-output"
+                            aria-live="polite"
+                            aria-label="Mot de passe généré"
+                        >Cliquez sur Générer</output>
+
+                        <button
+                            id="copy-button"
+                            class="copy-button"
+                            type="button"
+                            aria-label="Copier le résultat"
+                            title="Copier"
+                        >
+                            Copier
+                        </button>
+                    </div>
+
+                    <div class="strength-section">
+                        <div class="strength-header">
+                            <span>Robustesse estimée</span>
+                            <strong id="strength-label">En attente</strong>
+                        </div>
+
+                        <div
+                            class="strength-meter"
+                            role="progressbar"
+                            aria-label="Robustesse estimée"
+                            aria-valuemin="0"
+                            aria-valuemax="4"
+                            aria-valuenow="0"
+                            id="strength-meter"
+                        >
+                            <span class="strength-segment"></span>
+                            <span class="strength-segment"></span>
+                            <span class="strength-segment"></span>
+                            <span class="strength-segment"></span>
+                        </div>
+
+                        <p class="strength-hint" id="strength-hint">
+                            La robustesse est une estimation indicative.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="settings-panel" id="settings-panel" hidden>
+
+                    <div class="settings-heading">
+                        <h3>Personnalisation</h3>
+                        <p>Adaptez votre génération à vos besoins.</p>
+                    </div>
+
+                    <div id="password-settings">
+
+                        <div class="setting-row length-setting">
+                            <div>
+                                <label for="password-length">Longueur</label>
+                                <span class="setting-description">Nombre de caractères</span>
+                            </div>
+
+                            <div class="length-control">
+                                <input
+                                    type="number"
+                                    id="password-length"
+                                    min="4"
+                                    max="128"
+                                    value="20"
+                                >
+                                <span>caractères</span>
+                            </div>
+                        </div>
+
+                        <div class="setting-divider"></div>
+
+                        <label class="setting-option">
+                            <span>
+                                <strong>Lettres minuscules</strong>
+                                <small>a, b, c...</small>
+                            </span>
+                            <input type="checkbox" id="lowercase" checked>
+                            <span class="custom-checkbox"></span>
+                        </label>
+
+                        <label class="setting-option">
+                            <span>
+                                <strong>Lettres majuscules</strong>
+                                <small>A, B, C...</small>
+                            </span>
+                            <input type="checkbox" id="uppercase" checked>
+                            <span class="custom-checkbox"></span>
+                        </label>
+
+                        <label class="setting-option">
+                            <span>
+                                <strong>Chiffres</strong>
+                                <small>0, 1, 2...</small>
+                            </span>
+                            <input type="checkbox" id="numbers" checked>
+                            <span class="custom-checkbox"></span>
+                        </label>
+
+                        <label class="setting-option">
+                            <span>
+                                <strong>Symboles</strong>
+                                <small>!, @, #...</small>
+                            </span>
+                            <input type="checkbox" id="symbols" checked>
+                            <span class="custom-checkbox"></span>
+                        </label>
+
+                        <label class="setting-option">
+                            <span>
+                                <strong>Exclure les caractères ambigus</strong>
+                                <small>Éviter O, 0, I, l...</small>
+                            </span>
+                            <input type="checkbox" id="exclude-ambiguous">
+                            <span class="custom-checkbox"></span>
+                        </label>
+
+                        <label class="setting-option">
+                            <span>
+                                <strong>Au moins un caractère de chaque catégorie</strong>
+                                <small>Respecter les catégories sélectionnées</small>
+                            </span>
+                            <input type="checkbox" id="require-each" checked>
+                            <span class="custom-checkbox"></span>
+                        </label>
+                    </div>
+
+                    <div id="passphrase-settings" hidden>
+                        <div class="setting-row">
+                            <div>
+                                <label for="word-count">Nombre de mots</label>
+                                <span class="setting-description">Longueur de la phrase secrète</span>
+                            </div>
+
+                            <input
+                                type="number"
+                                id="word-count"
+                                min="3"
+                                max="10"
+                                value="4"
+                            >
+                        </div>
+
+                        <label class="setting-option">
+                            <span>
+                                <strong>Séparateur personnalisé</strong>
+                                <small>Caractère entre les mots</small>
+                            </span>
+                            <input
+                                type="text"
+                                id="word-separator"
+                                value="-"
+                                maxlength="3"
+                                aria-label="Séparateur des mots"
+                            >
+                        </label>
+
+                        <label class="setting-option">
+                            <span>
+                                <strong>Ajouter des chiffres</strong>
+                                <small>Ajouter un nombre à la phrase</small>
+                            </span>
+                            <input type="checkbox" id="passphrase-numbers">
+                            <span class="custom-checkbox"></span>
+                        </label>
+                    </div>
+
+                </div>
+
+                <div class="generation-actions">
+                    <button id="generate-button" class="primary-button" type="button">
+                        <span aria-hidden="true">✦</span>
+                        Générer
+                    </button>
+
+                    <div class="batch-control">
+                        <label for="batch-count">Quantité</label>
+                        <select id="batch-count">
+                            <option value="1">1 résultat</option>
+                            <option value="5">5 résultats</option>
+                            <option value="10">10 résultats</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="batch-results" class="batch-results" hidden>
+                    <h3>Résultats générés</h3>
+                    <div id="batch-list"></div>
+                </div>
+
+                <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+
+            </section>
+
+            <section class="history-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">VOTRE SESSION</span>
+                        <h2>Historique récent</h2>
+                    </div>
+
+                    <button id="clear-history" class="text-button" type="button">
+                        Effacer
+                    </button>
+                </div>
+
+                <div id="history-list" class="history-list">
+                    <p class="empty-state">Vos résultats récents apparaîtront ici.</p>
+                </div>
+
+                <p class="privacy-note">
+                    L'historique reste uniquement en mémoire pendant cette session.
+                    Il est effacé lorsque vous quittez ou rechargez la page.
+                </p>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <p>KeyForge — Un outil simple pour renforcer votre sécurité.</p>
+            <p>Vos mots de passe sont générés localement dans votre navigateur.</p>
+        </footer>
 
     </div>
-    <script>
-        const div = document.getElementById('generator');
-        const p = document.getElementById('answer');
-        const button = document.querySelector('button');
-        const svg = document.querySelector('svg');
-        const span = document.querySelector('#option > form > span');
-        const para = document.getElementById('answer');
-
-
-
-        //(La syntaxe ... permet d’étaler la chaîne en tableau.)
-        const lettres = [..."abcdefghijklmnopqrstuvwxyz", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
-        const symboles = ["!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "-", "_",
-            "=", "+", "[", "]", "{", "}", ";", ":", "'", '"', ",", ".",
-            "<", ">", "/", "?", "\\", "|", "~", "`"];
-        const chiffres = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
-
-        //settings
-        svg.addEventListener('click', Span);
-        function Span() {
-            span.classList.toggle('display');
-        }
-
-        //Function
-
-        button.addEventListener('click', fun);
-
-        function fun(event) {
-            event.preventDefault();
-            const lettre = document.getElementById('lettre').value;
-            const chiffre = document.getElementById('chiffre').value;
-            const symbole = document.getElementById('symbole').value;
-            const longueur = document.getElementById('longueur').value;
-
-            let all = [];
-            if (lettre == "yes") {
-                all = all.concat(lettres);
-            }
-            if (symbole == "yes") {
-                all = all.concat(symboles);
-            }
-            if (chiffre == "yes") {
-                all = all.concat(chiffres);
-            }
-
-            if ((Number(longueur)>3) && (Number(longueur)<251)) {
-                if (all.length === 0) {
-                    para.innerHTML = "Veullez sélectionner un critère minimum";
-                }
-                else {
-                    let len = Number(longueur);
-                    let result = "";
-                    for (let i = 0; i < len; i++) {
-                        let rand = Math.floor(Math.random() * all.length);
-                        result = all[rand] + result;
-                    }
-                    para.innerHTML = result;
-                }
-            }
-            else{
-                para.innerHTML = "Longueur Min : 4 & Max : 250";
-            }
-
-
-        }        
-    </script>
 </body>
-
 </html>

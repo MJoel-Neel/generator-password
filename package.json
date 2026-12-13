@@ -1,0 +1,12 @@
+{
+  "name": "keyforge-password-generator",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Générateur local de mots de passe et de phrases secrètes.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

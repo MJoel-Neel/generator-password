@@ -1,0 +1,207 @@
+
+/* =========================================
+   TABLETTES
+========================================= */
+
+@media (max-width: 768px) {
+    .topbar {
+        width: calc(100% - 40px);
+        min-height: 72px;
+    }
+
+    .hero {
+        padding-top: 62px;
+    }
+
+    .main-content {
+        width: min(620px, calc(100% - 32px));
+    }
+
+    .generator-card {
+        padding: 24px;
+    }
+}
+
+/* =========================================
+   SMARTPHONES
+========================================= */
+
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+
+    .topbar {
+        width: calc(100% - 32px);
+        min-height: 66px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .brand-icon {
+        width: 31px;
+        height: 31px;
+    }
+
+    .topbar-actions {
+        gap: 10px;
+    }
+
+    .privacy-indicator {
+        gap: 6px;
+        font-size: 10px;
+    }
+
+    .icon-button {
+        width: 36px;
+        height: 36px;
+    }
+
+    .main-content {
+        width: calc(100% - 28px);
+    }
+
+    .hero {
+        padding: 48px 0 30px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        letter-spacing: -2px;
+    }
+
+    .hero p {
+        max-width: 320px;
+        font-size: 13px;
+    }
+
+    .generator-card {
+        padding: 19px;
+        border-radius: 18px;
+    }
+
+    .card-heading h2 {
+        font-size: 18px;
+    }
+
+    .mode-switch {
+        margin-top: 20px;
+    }
+
+    .mode-button {
+        min-height: 38px;
+        padding: 7px 5px;
+        font-size: 11px;
+    }
+
+    .result-box {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+        padding: 13px;
+    }
+
+    .password-output {
+        min-height: 30px;
+        font-size: 13px;
+    }
+
+    .copy-button {
+        width: 100%;
+        min-height: 38px;
+    }
+
+    .settings-panel {
+        padding: 16px;
+    }
+
+    .setting-row {
+        gap: 8px;
+    }
+
+    .setting-option {
+        min-height: 55px;
+    }
+
+    .setting-option strong,
+    .setting-row label {
+        font-size: 12px;
+    }
+
+    .setting-option small,
+    .setting-description {
+        font-size: 10px;
+    }
+
+    .generation-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .primary-button {
+        width: 100%;
+    }
+
+    .batch-control {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .batch-control select {
+        min-width: 120px;
+        min-height: 38px;
+    }
+
+    .history-section {
+        padding-top: 28px;
+    }
+
+    .history-item {
+        padding: 11px;
+    }
+
+    .footer {
+        padding: 20px 15px;
+        font-size: 10px;
+    }
+}
+
+/* =========================================
+   PETITS ÉCRANS
+========================================= */
+
+@media (max-width: 350px) {
+    .privacy-indicator {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .generator-card {
+        padding: 15px;
+    }
+
+    .length-control input {
+        width: 60px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITÉ : MOUVEMENTS RÉDUITS
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
